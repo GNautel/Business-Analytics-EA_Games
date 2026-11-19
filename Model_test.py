@@ -12,10 +12,10 @@ from xgboost import XGBRegressor
 sns.set_style("whitegrid")
 
 
-data = pd.read_csv('EA_games_clean.csv')
+data = pd.read_csv('CSV_files/Test_AI_data.csv')
 
 #unusable string columns
-data = data.drop(['name', 'platform', 'publisher'], axis = 1)
+data = data.drop(['name', 'platform', 'publisher', 'developer', 'platform_grouped', 'date', 'franchise', 'user'], axis = 1)
 
 #sales data
 data = data.drop(['america', 'europe', 'japan', 'other'], axis = 1)
