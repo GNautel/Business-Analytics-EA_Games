@@ -5,7 +5,7 @@ import seaborn as sns
 import xgboost as xgb
 
 from sklearn.model_selection import train_test_split
-from sklearn.model_selection import LabelEncoder
+from sklearn.preprocessing import LabelEncoder
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from xgboost import XGBRegressor
 
@@ -13,13 +13,12 @@ from xgboost import XGBRegressor
 sns.set_style("whitegrid")
 
 
-data = pd.read_csv('CSV_files/Test_AI_data.csv')
+data = pd.read_csv('CSV_files/EA_sports_model_ready.csv')
 
 #unusable string columns
-#data = data.drop(['name', 'platform', 'publisher', 'developer', 'platform_grouped', 'date', 'franchise', 'user'], axis = 1)
-data = data.drop(['name', 'date', 'user', 'platform', 'publisher'], axis=1)
-#sales data
-data = data.drop(['america', 'europe', 'japan', 'other'], axis = 1)
+data = data.drop(['clean_name', 'date'], axis=1)
+#Preventing data leakage by dropping regional sales and critic score columns
+data = data.drop(['america', 'europe', 'japan', 'other', 'critic'], axis = 1)
 
 
 

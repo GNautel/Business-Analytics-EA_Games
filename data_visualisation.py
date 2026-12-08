@@ -3,7 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-df = pd.read_csv('ea_sports_model_ready.csv')
+df = pd.read_csv('CSV_files\\EA_sports_model_ready.csv')
 
 df['date'] = pd.to_datetime(df['date'])
 df = df.sort_values(['franchise', 'date'])
